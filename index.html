@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Dashboard báo cáo hiệu suất vận hành logistics - Dữ liệu mẫu minh họa">
+    <meta name="robots" content="noindex, nofollow">
+    <meta http-equiv="X-Content-Type-Options" content="nosniff">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdn.jsdelivr.net; style-src 'self' https://fonts.googleapis.com 'unsafe-inline'; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self'">
+    <title>Báo cáo Vận hành Logistics</title>
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Chart.js CDN -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="dashboard-container">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <h2>Logi<span class="highlight">Sync</span></h2>
+            </div>
+            <ul class="nav-menu">
+                <li class="active"><a href="#"><i class="icon">📊</i> Tổng quan</a></li>
+                <li><a href="#"><i class="icon">🚚</i> Giao hàng</a></li>
+                <li><a href="#"><i class="icon">📦</i> Lấy hàng</a></li>
+                <li><a href="#"><i class="icon">⚠️</i> Quá tải</a></li>
+            </ul>
+            
+            <div class="sidebar-footer">
+                <p>Cập nhật: <span id="update-time">Hôm nay</span></p>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <header class="header">
+                <div class="header-title">
+                    <h1>Báo Cáo Hiệu Suất Vận Hành</h1>
+                    <p>Dashboard theo dõi các chỉ số KPI mạng lưới logistics vùng</p>
+                    <p class="demo-watermark" style="background: linear-gradient(135deg, rgba(245,158,11,0.15), rgba(239,68,68,0.1)); color: #f59e0b; padding: 6px 14px; border-radius: 8px; font-size: 0.75rem; font-weight: 600; display: inline-block; margin-top: 6px; border: 1px solid rgba(245,158,11,0.25);">⚠️ DỮ LIỆU MẪU — DEMO PURPOSE ONLY</p>
+                </div>
+                <div class="user-profile">
+                    <div class="user-info">
+                        <span class="user-name">Quản trị viên</span>
+                        <span class="user-role">Quản lý Vùng</span>
+                    </div>
+                    <div class="avatar">👨‍💼</div>
+                </div>
+            </header>
+
+            <!-- Emergency Alert Section -->
+            <section class="alert-section glass danger-alert" id="operational-alerts">
+                <div class="alert-header">
+                    <div class="alert-title-wrapper">
+                        <span class="alert-pulse"></span>
+                        <h2>🚨 BÁO ĐỘNG ĐỎ VẬN HÀNH: NGUY CƠ VỠ TRẬN VÙNG TÂY NAM BỘ</h2>
+                    </div>
+                    <span class="badge danger animate-pulse">Khẩn cấp</span>
+                </div>
+                <div class="alert-content-grid">
+                    <div class="alert-card danger-card">
+                        <h3>⚠️ HIỆU NĂNG GTC ĐÁY (AM CHẾ MINH CÔNG)</h3>
+                        <p class="alert-value">49.70%</p>
+                        <span class="alert-desc">Sản lượng 111,478 đơn giao. Số đơn hoàn trả nhiều hơn giao thành công!</span>
+                    </div>
+                    <div class="alert-card danger-card">
+                        <h3>📥 OPR LẤY HÀNG CHẠM ĐÁY (AN GIANG)</h3>
+                        <p class="alert-value">73.64%</p>
+                        <span class="alert-desc">Tuần 20 OPR 73.64%, tiếp tục yếu kém kéo dài bất kể sản lượng lấy giảm.</span>
+                    </div>
+                    <div class="alert-card danger-card">
+                        <h3>📦 TẮC NGHẼN HÀNG HOÀN (CÀ MAU & KIÊN GIANG)</h3>
+                        <p class="alert-value">385K+ Đơn Hoàn/Tháng</p>
+                        <span class="alert-desc">Cà Mau GTC 55.66%, Kiên Giang 61.81% tạo ra hơn 385.000 đơn hàng hoàn trả.</span>
+                    </div>
+                </div>
+                <div class="alert-footer-actions">
+                    <span class="btn btn-primary btn-alert-cta">📄 XEM BÁO CÁO PHÂN TÍCH CHUYÊN SÂU & GIẢI PHÁP</span>
+                </div>
+            </section>
+
+            <!-- KPIs Widgets -->
+            <section class="kpi-grid">
+                <div class="kpi-card glass">
+                    <div class="kpi-icon gtc-icon">📦</div>
+                    <div class="kpi-info">
+                        <h3>Tổng Sản Lượng Giao (GTC)</h3>
+                        <p id="kpi-gtc-volume">0</p>
+                    </div>
+                </div>
+                <div class="kpi-card glass">
+                    <div class="kpi-icon gtc-rate-icon">⚡</div>
+                    <div class="kpi-info">
+                        <h3>Tỷ lệ Giao Thành Công</h3>
+                        <p id="kpi-gtc-rate">0%</p>
+                    </div>
+                </div>
+                <div class="kpi-card glass">
+                    <div class="kpi-icon ltc-icon">📥</div>
+                    <div class="kpi-info">
+                        <h3>Tổng Sản Lượng Lấy (LTC)</h3>
+                        <p id="kpi-ltc-volume">0</p>
+                    </div>
+                </div>
+                <div class="kpi-card glass">
+                    <div class="kpi-icon ltc-rate-icon">✅</div>
+                    <div class="kpi-info">
+                        <h3>Tỷ lệ Lấy Thành Công</h3>
+                        <p id="kpi-ltc-rate">0%</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Charts Section -->
+            <section class="charts-section">
+                <!-- Productivity vs GTC Rate (Mixed Chart) -->
+                <div class="chart-container glass large">
+                    <div class="chart-header">
+                        <h2>Phân tích Tương quan: Năng suất (Volume) & Tỷ lệ GTC</h2>
+                        <span class="badge">Đa chiều</span>
+                    </div>
+                    <div class="canvas-wrapper">
+                        <canvas id="productivityGtcChart"></canvas>
+                    </div>
+                </div>
+
+                <!-- Top 10 Weak Hubs -->
+                <div class="chart-container glass large">
+                    <div class="chart-header">
+                        <h2>Top 5 Bưu Cục Quá Tải (Âm Capacity)</h2>
+                        <span class="badge danger">Rủi ro cao</span>
+                    </div>
+                    <div class="canvas-wrapper">
+                        <canvas id="weakHubsChart"></canvas>
+                    </div>
+                </div>
+
+                <!-- GTC Rates -->
+                <div class="chart-container glass">
+                    <div class="chart-header">
+                        <h2>Top Bưu Cục Giao Thành Công</h2>
+                    </div>
+                    <div class="canvas-wrapper">
+                        <canvas id="gtcChart"></canvas>
+                    </div>
+                </div>
+
+                <!-- LTC Rates -->
+                <div class="chart-container glass">
+                    <div class="chart-header">
+                        <h2>Top Bưu Cục Lấy Thành Công</h2>
+                    </div>
+                    <div class="canvas-wrapper">
+                        <canvas id="ltcChart"></canvas>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- Custom App JS -->
+    <script src="app.js"></script>
+</body>
+</html>

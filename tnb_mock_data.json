@@ -1,0 +1,37 @@
+{
+    "overview": {
+        "gtc": {
+            "volume": 823868,
+            "rate": 64.01
+        },
+        "ltc": {
+            "volume": 64599,
+            "rate": 82.49
+        }
+    },
+    "top_weak_hubs": [
+        { "hub": "Bưu Cục Kiên Giang", "capacity_diff": -75200 },
+        { "hub": "Bưu Cục Cà Mau", "capacity_diff": -61979 },
+        { "hub": "Bưu Cục An Giang", "capacity_diff": -50068 },
+        { "hub": "Bưu Cục Cần Thơ", "capacity_diff": -31235 },
+        { "hub": "Bưu Cục Bạc Liêu", "capacity_diff": -29241 }
+    ],
+    "gtc_by_hub": [
+        { "hub": "Bưu Cục Cần Thơ", "volume": 115301, "rate": 72.91 },
+        { "hub": "Bưu Cục Sóc Trăng", "volume": 86367, "rate": 68.59 },
+        { "hub": "Bưu Cục An Giang", "volume": 141876, "rate": 64.71 },
+        { "hub": "Bưu Cục Hậu Giang", "volume": 59884, "rate": 63.87 },
+        { "hub": "Bưu Cục Bạc Liêu", "volume": 79699, "rate": 63.31 },
+        { "hub": "Bưu Cục Kiên Giang", "volume": 200802, "rate": 62.55 },
+        { "hub": "Bưu Cục Cà Mau", "volume": 139939, "rate": 55.71 }
+    ],
+    "ltc_by_hub": [
+        { "hub": "Bưu Cục Hậu Giang", "volume": 3559, "rate": 90.14 },
+        { "hub": "Bưu Cục Bạc Liêu", "volume": 6489, "rate": 88.13 },
+        { "hub": "Bưu Cục Cần Thơ", "volume": 14645, "rate": 87.70 },
+        { "hub": "Bưu Cục Kiên Giang", "volume": 8426, "rate": 86.85 },
+        { "hub": "Bưu Cục Cà Mau", "volume": 8043, "rate": 81.97 },
+        { "hub": "Bưu Cục Sóc Trăng", "volume": 6439, "rate": 79.07 },
+        { "hub": "Bưu Cục An Giang", "volume": 16998, "rate": 73.64 }
+    ]
+}
